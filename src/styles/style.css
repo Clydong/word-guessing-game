@@ -1,0 +1,538 @@
+/* ============================================
+   RESET & BASE
+   ============================================ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Color System */
+  --primary:       #0f172a;
+  --primary-light: #1e293b;
+  --accent:        #3b82f6;
+  --accent-hover:  #2563eb;
+  --accent-glow:   rgba(59, 130, 246, 0.25);
+  --success:       #10b981;
+  --warning:       #f59e0b;
+  --danger:        #ef4444;
+
+  /* Neutrals */
+  --bg:            #f8fafc;
+  --surface:       #ffffff;
+  --surface-2:     #f1f5f9;
+  --border:        #e2e8f0;
+  --border-focus:  #3b82f6;
+
+  /* Text */
+  --text-primary:  #0f172a;
+  --text-secondary:#475569;
+  --text-muted:    #94a3b8;
+  --text-inverse:  #ffffff;
+
+  /* Typography */
+  --font-sans:   'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono:   'Fira Code', 'Cascadia Code', monospace;
+
+  /* Spacing Scale */
+  --space-xs:   4px;
+  --space-sm:   8px;
+  --space-md:   16px;
+  --space-lg:   24px;
+  --space-xl:   32px;
+  --space-2xl:  48px;
+  --space-3xl:  64px;
+
+  /* Radii */
+  --radius-sm:  6px;
+  --radius-md:  10px;
+  --radius-lg:  16px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md:  0 4px 12px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.05);
+  --shadow-lg:  0 10px 30px rgba(0,0,0,0.10), 0 4px 12px rgba(0,0,0,0.06);
+  --shadow-focus: 0 0 0 3px var(--accent-glow);
+
+  /* Transitions */
+  --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
+  --duration:   200ms;
+  --duration-lg:320ms;
+}
+
+/* ============================================
+   BODY
+   ============================================ */
+body {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-primary);
+  background: var(--bg);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   NAVBAR  — HCI: clear hierarchy, skip link,
+             consistent navigation, feedback
+   ============================================ */
+
+/* Skip-to-content for keyboard / screen-reader users */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-md);
+  background: var(--accent);
+  color: var(--text-inverse);
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 14px;
+  z-index: 9999;
+  transition: top var(--duration) var(--ease-out);
+}
+.skip-link:focus { top: var(--space-sm); }
+
+nav {
+  background: var(--primary);
+  color: var(--text-inverse);
+  padding: 0 var(--space-xl);
+  height: 64px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.20);
+
+  /* Subtle bottom accent line */
+  border-bottom: 2px solid var(--accent);
+}
+
+/* Brand / logo area */
+.nav-brand {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-inverse);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  list-style: none;
+}
+
+nav a {
+  color: rgba(255,255,255,0.80);
+  text-decoration: none;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-sm);
+  transition: color var(--duration) var(--ease-out),
+              background var(--duration) var(--ease-out);
+  position: relative;
+}
+
+/* Visible focus ring — HCI: keyboard accessibility */
+nav a:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+  color: var(--text-inverse);
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  color: var(--text-inverse);
+  background: rgba(255,255,255,0.10);
+}
+
+/* Active indicator */
+nav a[aria-current="page"]::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: var(--radius-full);
+}
+
+/* ============================================
+   CONTAINER  — HCI: optimal line length (≤ 75ch),
+                centered, breathing room
+   ============================================ */
+.container {
+  width: 90%;
+  max-width: 720px;
+  margin: var(--space-2xl) auto;
+  background: var(--surface);
+  padding: var(--space-2xl);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+}
+
+/* ============================================
+   HEADINGS  — HCI: clear visual hierarchy
+   ============================================ */
+h1 {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--primary);
+  margin-bottom: var(--space-lg);
+}
+
+h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-top: var(--space-xl);
+  margin-bottom: var(--space-md);
+  text-align: center;
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-sm);
+}
+
+/* ============================================
+   INPUTS  — HCI: large touch targets (min 44px),
+             visible labels, clear focus, 
+             error & success states
+   ============================================ */
+
+/* Always pair inputs with a <label> */
+label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-xs);
+  letter-spacing: 0.01em;
+}
+
+/* Required indicator */
+label .required {
+  color: var(--danger);
+  margin-left: 2px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;           /* HCI: minimum touch target */
+  padding: 10px var(--space-md);
+  margin-bottom: var(--space-md);
+
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--text-primary);
+
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+
+  transition: border-color var(--duration) var(--ease-out),
+              box-shadow   var(--duration) var(--ease-out);
+
+  appearance: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+}
+
+/* Focus — HCI: always visible, never rely on color alone */
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: var(--shadow-focus);
+}
+
+/* Validation states */
+input:valid:not(:placeholder-shown) {
+  border-color: var(--success);
+}
+
+input:invalid:not(:placeholder-shown) {
+  border-color: var(--danger);
+}
+
+/* Helper / error text */
+.field-hint {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin-top: calc(-1 * var(--space-sm));
+  margin-bottom: var(--space-md);
+}
+
+.field-error {
+  font-size: 0.8125rem;
+  color: var(--danger);
+  margin-top: calc(-1 * var(--space-sm));
+  margin-bottom: var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+/* ============================================
+   BUTTONS  — HCI: 44px minimum, clear affordance,
+              loading state, disabled state
+   ============================================ */
+button,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+
+  width: 100%;
+  min-height: 44px;           /* HCI: minimum touch target */
+  padding: 10px var(--space-xl);
+
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text-inverse);
+
+  background: var(--accent);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+
+  transition: background  var(--duration) var(--ease-out),
+              transform   var(--duration) var(--ease-out),
+              box-shadow  var(--duration) var(--ease-out),
+              opacity     var(--duration) var(--ease-out);
+
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:hover,
+.btn:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 4px 16px rgba(37,99,235,0.35);
+  transform: translateY(-1px);
+}
+
+button:active,
+.btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Keyboard focus — never suppressed */
+button:focus-visible,
+.btn:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+/* Disabled — HCI: clearly non-interactive, cursor change */
+button:disabled,
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Secondary variant */
+.btn-secondary {
+  background: transparent;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-secondary:hover {
+  background: var(--accent-glow);
+  box-shadow: none;
+}
+
+/* Danger variant */
+.btn-danger {
+  background: var(--danger);
+}
+
+.btn-danger:hover {
+  background: #dc2626;
+  box-shadow: 0 4px 16px rgba(239,68,68,0.35);
+}
+
+/* Loading state */
+button[aria-busy="true"]::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   PARAGRAPHS  — HCI: comfortable line length,
+                 good leading
+   ============================================ */
+p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-md);
+  max-width: 65ch;           /* HCI: optimal readability */
+  text-align: left;          /* left-align body copy for readability */
+}
+
+p:last-child { margin-bottom: 0; }
+
+/* ============================================
+   CARDS  — HCI: grouped information, clear
+             boundaries, consistent elevation
+   ============================================ */
+.score-card,
+.profile-card,
+.settings-box,
+.game-box {
+  background: var(--surface-2);
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  margin-top: var(--space-md);
+  border: 1px solid var(--border);
+  transition: box-shadow var(--duration-lg) var(--ease-out),
+              transform  var(--duration-lg) var(--ease-out);
+}
+
+/* Interactive cards get hover lift */
+.score-card:hover,
+.profile-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* Score-specific accent */
+.score-card {
+  border-left: 4px solid var(--accent);
+}
+
+/* Settings subdued */
+.settings-box {
+  border-left: 4px solid var(--text-muted);
+}
+
+/* Game — playful */
+.game-box {
+  border-left: 4px solid var(--success);
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+.text-center { text-align: center; }
+.text-muted  { color: var(--text-muted); font-size: 0.875rem; }
+.mt-sm       { margin-top: var(--space-sm); }
+.mt-md       { margin-top: var(--space-md); }
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: var(--space-xl) 0;
+  border: none;
+}
+
+/* ============================================
+   RESPONSIVE  — HCI: mobile-first, usable on all
+                 screen sizes (min 320px)
+   ============================================ */
+@media (max-width: 768px) {
+  nav {
+    padding: 0 var(--space-md);
+    height: auto;
+    min-height: 56px;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    padding-top: var(--space-sm);
+    padding-bottom: var(--space-sm);
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-xs);
+    width: 100%;
+  }
+
+  .container {
+    width: 95%;
+    padding: var(--space-lg);
+    margin: var(--space-lg) auto;
+  }
+
+  h1 { font-size: 1.5rem; }
+
+  /* Ensure full-width tap targets on mobile */
+  button, .btn { width: 100%; }
+}
+
+@media (max-width: 480px) {
+  nav a {
+    font-size: 0.875rem;
+    padding: var(--space-xs) var(--space-sm);
+  }
+
+  .container {
+    width: 100%;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+}
+
+/* ============================================
+   REDUCED MOTION  — HCI: respect user prefs
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================
+   HIGH CONTRAST  — HCI: WCAG AAA support
+   ============================================ */
+@media (forced-colors: active) {
+  button, .btn { border: 2px solid ButtonText; }
+  input, select, textarea { border: 2px solid FieldText; }
+}
